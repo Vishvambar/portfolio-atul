@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 
 import ParticlesContainer from "../components/ParticlesContainer";
@@ -7,6 +8,15 @@ import Avatar from "../components/Avatar";
 import { fadeIn } from "../variants";
 
 const Home = () => {
+  const [greeting, setGreeting] = useState("Hello");
+
+  useEffect(() => {
+    const hour = new Date().getHours();
+    if (hour < 12) setGreeting("Good morning");
+    else if (hour < 18) setGreeting("Good afternoon");
+    else setGreeting("Good evening");
+  }, []);
+
   return (
     <div className="bg-primary/60 h-full">
       {/* text */}
@@ -32,21 +42,27 @@ const Home = () => {
             exit="hidden"
             className="max-w-sm xl:max-w-xl mx-auto xl:mx-0 mb-10 xl:mb-16"
           >
-            Hello, I'm Atul Kshirsagar, a passionate Civil Engineering student with practical experience in construction management, business operations, and leadership. I enjoy solving engineering challenges and contributing to sustainable infrastructure projects.
+            {greeting}, I'm Atul Kshirsagar, a passionate Civil Engineering student with practical experience in construction management, business operations, and leadership. I enjoy solving engineering challenges and contributing to sustainable infrastructure projects.
           </motion.p>
 
           {/* btn */}
-          <div className="flex justify-center xl:hidden relative">
+          <div className="flex justify-center xl:hidden relative z-10 gap-x-4 items-center">
             <ProjectsBtn />
+            <a href="/resume.pdf" download className="btn rounded-full border border-white/20 px-6 transition-all duration-300 flex items-center justify-center overflow-hidden hover:bg-accent hover:border-accent hover:shadow-[0_0_20px_rgba(241,48,36,0.5)] group h-[50px] uppercase text-xs tracking-wide bg-white/5 backdrop-blur-sm font-semibold">
+              Download CV
+            </a>
           </div>
           <motion.div
             variants={fadeIn("down", 0.4)}
             initial="hidden"
             animate="show"
             exit="hidden"
-            className="hidden xl:flex"
+            className="hidden xl:flex items-center gap-x-6 z-10"
           >
             <ProjectsBtn />
+            <a href="/resume.pdf" download className="btn rounded-full border border-white/20 px-8 transition-all duration-300 flex items-center justify-center overflow-hidden hover:bg-accent hover:border-accent hover:shadow-[0_0_20px_rgba(241,48,36,0.5)] group h-[54px] uppercase text-sm tracking-wide bg-white/5 backdrop-blur-sm font-semibold">
+              Download CV
+            </a>
           </motion.div>
         </div>
       </div>
@@ -69,7 +85,7 @@ const Home = () => {
           animate="show"
           exit="hidden"
           transition={{ duration: 1, ease: "easeInOut" }}
-          className="w-full h-full max-w-[737px] max-h-[678px] absolute -bottom-32 lg:bottom-0 lg:right-[2%]"
+          className="w-full h-full max-w-[800px] max-h-[780px] absolute -bottom-32 lg:bottom-0 lg:right-[2%]"
         >
           <Avatar />
         </motion.div>

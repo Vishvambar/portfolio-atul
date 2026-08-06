@@ -52,7 +52,7 @@ const WorkSlider = () => {
           <div className="grid grid-cols-2 grid-rows-2 gap-4">
             {slide.images.map((image, imageI) => (
               <div
-                className="relative rounded-lg overflow-hidden flex items-center justify-center group"
+                className="relative rounded-lg overflow-hidden flex items-center justify-center group bg-white/5 backdrop-blur-sm border border-white/10 hover:border-accent hover:shadow-[0_0_20px_rgba(241,48,36,0.3)] transition-all duration-300 p-2"
                 key={imageI}
               >
                 <div className="flex items-center justify-center relative overflow-hidden group">

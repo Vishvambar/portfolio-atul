@@ -10,7 +10,7 @@ const Header = () => {
         <div className="flex flex-col lg:flex-row justify-between items-center gap-y-6 py-8">
           {/* logo */}
           <Link href="/">
-            <h1 className="text-[28px] font-sora font-semibold tracking-wide">
+            <h1 className="text-[28px] font-sora font-semibold tracking-wide uppercase">
               Atul Kshirsagar<span className="text-accent">.</span>
             </h1>
           </Link>

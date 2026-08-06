@@ -68,7 +68,7 @@ const TestimonialSlider = () => {
             </div>
 
             {/* quote & message */}
-            <div className="flex-1 flex flex-col justify-center before:w-[1px] xl:before:bg-white/20 xl:before:absolute xl:before:left-0 xl:before:h-[200px] relative xl:pl-20">
+            <div className="bg-white/5 backdrop-blur-sm border border-white/10 flex flex-col justify-center px-14 xl:px-0 h-[200px] xl:h-[260px] rounded-[20px] transition-all duration-300 hover:border-accent hover:shadow-[0_0_20px_rgba(241,48,36,0.3)] relative xl:pl-20">
               {/* quote icon */}
               <div className="mb-4">
                 <FaQuoteLeft
