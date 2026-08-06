@@ -6,7 +6,7 @@ import {
   RxRocket,
   RxArrowTopRight,
 } from "react-icons/rx";
-import { FreeMode, Pagination } from "swiper";
+import { FreeMode, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 
 import "swiper/css";
@@ -16,28 +16,28 @@ import "swiper/css/pagination";
 const serviceData = [
   {
     Icon: RxCrop,
-    title: "Branding",
-    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+    title: "Site Planning",
+    description: "Designing layout plans and assessing site suitability.",
   },
   {
     Icon: RxPencil2,
-    title: "Design",
-    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-  },
-  {
-    Icon: RxDesktop,
-    title: "Development",
-    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-  },
-  {
-    Icon: RxReader,
-    title: "Copywriting",
-    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+    title: "Structural Design",
+    description: "Drafting blueprints and analyzing structural integrity.",
   },
   {
     Icon: RxRocket,
-    title: "SEO",
-    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+    title: "Traffic Engineering",
+    description: "Optimizing flow with designs like the Diverging Diamond Interchange.",
+  },
+  {
+    Icon: RxReader,
+    title: "Project Management",
+    description: "Coordinating operations and managing site resources.",
+  },
+  {
+    Icon: RxDesktop,
+    title: "Research & Development",
+    description: "Developing eco-friendly materials like Recycled Aggregate Concrete.",
   },
 ];
 

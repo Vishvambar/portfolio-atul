@@ -19,10 +19,10 @@ const Layout = ({ children }) => {
     >
       {/* metadata */}
       <Head>
-        <title>Ethan Smith | Portfolio</title>
+        <title>Atul Kshirsagar | Portfolio</title>
         <meta
           name="description"
-          content="Ethan Smith is a Full-stack web developer with 10+ years of experience."
+          content="Atul Kshirsagar is a Civil Engineering fresher specializing in sustainable infrastructure."
         />
         <meta
           name="keywords"
