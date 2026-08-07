@@ -25,6 +25,7 @@ module.exports = {
         primary: "#131424",
         secondary: "#393A47",
         accent: "#F13024",
+        amber: "#F4A300",
       },
       backgroundImage: {
         explosion: 'url("/bg-explosion.png")',

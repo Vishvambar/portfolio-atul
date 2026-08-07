@@ -5,10 +5,26 @@
 .translate-z-0 {
   transform: translateZ(0px);
 }
+.swiper-horizontal > .swiper-pagination-bullets,
+.swiper-pagination-bullets.swiper-pagination-horizontal {
+  bottom: 0px !important;
+}
+
 .swiper-horizontal > .swiper-pagination-bullets .swiper-pagination-bullet,
-.swiper-pagination-horizontal.swiper-pagination-bullets
-  .swiper-pagination-bullet {
+.swiper-pagination-horizontal.swiper-pagination-bullets .swiper-pagination-bullet {
   background-color: #f13024;
+  width: 14px;
+  height: 14px;
+  opacity: 0.4;
+  transition: all 0.3s ease;
+}
+
+.swiper-horizontal > .swiper-pagination-bullets .swiper-pagination-bullet-active,
+.swiper-pagination-horizontal.swiper-pagination-bullets .swiper-pagination-bullet-active {
+  background-color: #F4A300;
+  opacity: 1;
+  width: 24px;
+  border-radius: 10px;
 }
 
 .swiper-button-next:after,
@@ -43,9 +59,9 @@
   }
   .input,
   .textarea {
-    @apply bg-transparent outline-none focus:ring-1 focus:ring-accent border border-white/20 placeholder:text-white/30 placeholder:font-light;
+    @apply bg-white/5 backdrop-blur-md outline-none focus:ring-1 focus:ring-accent border border-white/10 focus:border-accent hover:border-white/30 transition-all duration-300 placeholder:text-white/30 placeholder:font-light shadow-[inset_0_0_10px_rgba(255,255,255,0.02)];
   }
   .textarea {
-    @apply w-full h-[180px] p-6 rounded-lg resize-none;
+    @apply w-full h-[180px] p-6 rounded-2xl resize-none;
   }
 }

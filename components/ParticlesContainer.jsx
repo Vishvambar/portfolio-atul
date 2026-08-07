@@ -54,7 +54,7 @@ const ParticlesContainer = () => {
             color: "#f5d393",
             distance: 150,
             enable: true,
-            opacity: 0.5,
+            opacity: 0.35,
             width: 1,
           },
           collisions: {
@@ -75,10 +75,10 @@ const ParticlesContainer = () => {
               enable: true,
               area: 800,
             },
-            value: 80,
+            value: 40,
           },
           opacity: {
-            value: 0.5,
+            value: 0.35,
           },
           shape: {
             type: "circle",
