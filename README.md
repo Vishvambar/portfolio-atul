@@ -63,8 +63,12 @@ modern-portfolio/
     |-- TopLeftImg.jsx
     |-- Transition.jsx
     |-- WorkSlider.jsx
+  |- lib/
+    |-- mongodb.js
   |- pages/
     |-- about/
+    |-- admin/
+    |-- api/
     |-- contact/
     |-- services/
     |-- testimonials/
@@ -130,6 +134,7 @@ Useful resources and dependencies that are used in Modern Portfolio.
 - [eslint](https://www.npmjs.com/package/eslint): 8.41.0
 - [eslint-config-next](https://www.npmjs.com/package/eslint-config-next): 13.4.3
 - [framer-motion](https://www.npmjs.com/package/framer-motion): ^10.12.16
+- [mongodb](https://www.npmjs.com/package/mongodb): ^7.5.0
 - [next](https://www.npmjs.com/package/next): 15.5.21
 - [postcss](https://www.npmjs.com/package/postcss): ^8.5.18
 - [react](https://www.npmjs.com/package/react): 18.2.0
