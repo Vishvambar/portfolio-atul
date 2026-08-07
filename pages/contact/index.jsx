@@ -61,23 +61,28 @@ const Contact = () => {
             exit="hidden"
             className="flex-1 w-full max-w-[700px] relative z-10"
           >
-            <div className="bg-white/5 backdrop-blur-md border border-white/10 rounded-3xl p-10 sm:p-14 flex flex-col items-center justify-center text-center gap-6 w-full mx-auto shadow-2xl h-full min-h-[400px]">
+            <div className="bg-white/5 backdrop-blur-md border border-white/10 rounded-3xl p-10 sm:p-14 flex flex-col items-start justify-center text-left w-full mx-auto shadow-[0_4px_30px_rgba(0,0,0,0.1)] h-full min-h-[400px]">
               
-              <div className="text-7xl mb-2 text-white/20">
-                <HiOutlineEnvelope />
-              </div>
+              <h3 className="text-2xl sm:text-3xl font-semibold text-white mb-2">Currently Available For</h3>
+              <p className="text-white/50 font-light mb-6 text-sm">Actively seeking opportunities in the following areas:</p>
               
-              <h3 className="text-3xl sm:text-4xl font-semibold text-white">Start a Conversation</h3>
-              <p className="text-white/60 font-light mb-6">Skip the form. Click below to open your email client and message me directly.</p>
+              <ul className="flex flex-col gap-y-4 mb-10 w-full">
+                {['Graduate Engineering Roles', 'Civil Infrastructure Projects', 'Material Research', 'Sustainable Consultation'].map((item, i) => (
+                  <li key={i} className="flex items-center gap-x-4 text-white/80 font-light text-base sm:text-lg bg-white/5 border border-white/10 p-3 px-5 rounded-xl transition-all duration-300 hover:bg-white/10 hover:-translate-y-1">
+                    <div className="w-2.5 h-2.5 bg-accent rounded-full shadow-[0_0_10px_rgba(241,48,36,0.8)]"></div>
+                    {item}
+                  </li>
+                ))}
+              </ul>
               
               <Link
                 href="mailto:contact@example.com"
-                className="h-[56px] rounded-full border border-white/30 px-10 transition-all duration-300 flex items-center justify-center hover:border-accent hover:bg-accent/10 group bg-white/5"
+                className="h-[56px] w-full sm:w-auto rounded-full border border-accent bg-accent/20 px-10 transition-all duration-300 flex items-center justify-center hover:bg-accent hover:shadow-[0_0_20px_rgba(241,48,36,0.5)] group"
               >
-                <span className="font-semibold tracking-wider group-hover:text-accent transition-colors duration-300">
-                  Email Me Directly
+                <span className="font-semibold tracking-wider text-white transition-colors duration-300 uppercase text-sm">
+                  Let's Talk
                 </span>
-                <BsArrowRight className="ml-3 text-xl opacity-0 -translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 group-hover:text-accent" />
+                <BsArrowRight className="ml-3 text-xl opacity-0 -translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 text-white" />
               </Link>
               
             </div>

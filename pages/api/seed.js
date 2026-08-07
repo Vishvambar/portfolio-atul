@@ -9,15 +9,17 @@ export default async function handler(req, res) {
     const seedData = {
       home: {
         title: "ENGINEERING TOMORROW.",
-        subtitle: "A passionate Civil Engineering student focused on sustainable infrastructure, structural integrity, and modern construction management."
+        subtitle: "Building tomorrow's infrastructure through sustainable engineering, structural design, and practical innovation."
       },
       about: {
         data: [
           {
             title: "skills",
             info: [
-              { title: "Software: AutoCAD, STAAD Pro, SketchUp", stage: "" },
-              { title: "Domains: Traffic Engineering, Concrete Technology, Plant Design", stage: "" }
+              { title: "AutoCAD", stage: "95" },
+              { title: "STAAD Pro", stage: "85" },
+              { title: "SketchUp", stage: "80" },
+              { title: "Traffic Engineering", stage: "90" }
             ]
           },
           {
@@ -47,28 +49,28 @@ export default async function handler(req, res) {
         projects: [
           {
             title: "Diverging Diamond Interchange (DDI)",
-            image: "/thumb1.jpg",
+            image: "/ddi_traffic.png",
             tags: ["AutoCAD", "Traffic Engineering"],
             description: "Designed and analyzed a traffic management model using AutoCAD to improve traffic flow and reduce congestion.",
             links: { github: "https://github.com", live: "#", more: "#" }
           },
           {
             title: "Recycled Aggregate Concrete",
-            image: "/thumb2.jpg",
+            image: "/recycled_concrete.png",
             tags: ["Concrete Technology", "Sustainable Engineering"],
             description: "Research project focused on sustainable construction using recycled aggregates.",
             links: { github: "https://github.com", live: "#", more: "#" }
           },
           {
             title: "Fly Ash Concrete",
-            image: "/thumb3.jpg",
+            image: "/fly_ash.png",
             tags: ["Civil Engineering", "Material Research"],
             description: "Study on eco-friendly concrete materials to improve sustainability.",
             links: { github: "https://github.com", live: "#", more: "#" }
           },
           {
             title: "Zero Energy Stone Crusher Plant",
-            image: "/thumb4.jpg",
+            image: "/stone_crusher.png",
             tags: ["Plant Design", "Sustainable Construction"],
             description: "Designed an energy-efficient stone crusher plant with sustainable operational methods.",
             links: { github: "https://github.com", live: "#", more: "#" }

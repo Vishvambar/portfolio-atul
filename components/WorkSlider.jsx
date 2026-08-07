@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { BsArrowRight } from "react-icons/bs";
-import { Pagination, Mousewheel } from "swiper/modules";
+import { Pagination, Mousewheel, Autoplay } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 
 import "swiper/css";
@@ -13,28 +13,28 @@ import { RiGithubLine, RiExternalLinkLine } from "react-icons/ri";
 const workProjects = [
   {
     title: "Diverging Diamond Interchange (DDI)",
-    image: "/thumb1.jpg",
+    image: "/ddi_traffic.png",
     tags: ["AutoCAD", "Traffic Engineering"],
     description: "Designed and analyzed a traffic management model using AutoCAD to improve traffic flow and reduce congestion.",
     links: { github: "https://github.com", live: "#", more: "#" }
   },
   {
     title: "Recycled Aggregate Concrete",
-    image: "/thumb2.jpg",
+    image: "/recycled_concrete.png",
     tags: ["Concrete Technology", "Sustainable Engineering"],
     description: "Research project focused on sustainable construction using recycled aggregates.",
     links: { github: "https://github.com", live: "#", more: "#" }
   },
   {
     title: "Fly Ash Concrete",
-    image: "/thumb3.jpg",
+    image: "/fly_ash.png",
     tags: ["Civil Engineering", "Material Research"],
     description: "Study on eco-friendly concrete materials to improve sustainability.",
     links: { github: "https://github.com", live: "#", more: "#" }
   },
   {
     title: "Zero Energy Stone Crusher Plant",
-    image: "/thumb4.jpg",
+    image: "/stone_crusher.png",
     tags: ["Plant Design", "Sustainable Construction"],
     description: "Designed an energy-efficient stone crusher plant with sustainable operational methods.",
     links: { github: "https://github.com", live: "#", more: "#" }
@@ -48,18 +48,22 @@ const WorkSlider = ({ projects }) => {
     <Swiper
       spaceBetween={30}
       mousewheel={true}
+      autoplay={{
+        delay: 4000,
+        disableOnInteraction: false,
+      }}
       pagination={{
         clickable: true,
       }}
-      modules={[Pagination, Mousewheel]}
-      className="h-[520px] sm:h-[600px] w-full pb-12"
+      modules={[Pagination, Mousewheel, Autoplay]}
+      className="h-[580px] sm:h-[680px] xl:h-[750px] w-full pb-12"
     >
       {displayProjects.map((project, i) => (
         <SwiperSlide key={i}>
           <div className="bg-white/5 backdrop-blur-sm rounded-3xl p-6 xl:p-8 h-[calc(100%-4rem)] flex flex-col gap-y-6">
 
             {/* Image */}
-            <div className="relative w-full h-[220px] sm:h-[280px] rounded-2xl overflow-hidden group">
+            <div className="relative w-full h-[260px] sm:h-[350px] xl:h-[400px] rounded-2xl overflow-hidden group">
               <Image
                 src={project.image}
                 alt={project.title}
@@ -87,30 +91,30 @@ const WorkSlider = ({ projects }) => {
               </p>
 
               {/* Buttons */}
-              <div className="flex flex-wrap gap-3 sm:gap-4 mt-auto">
+              <div className="flex flex-wrap items-center gap-3 sm:gap-4 mt-auto">
+                <Link
+                  href={project.links.more}
+                  className="btn rounded-full border border-accent bg-accent/20 px-6 sm:px-8 py-2.5 text-sm transition-all duration-300 hover:bg-accent hover:shadow-[0_0_20px_rgba(241,48,36,0.5)] text-white font-semibold flex items-center gap-x-2"
+                >
+                  View Case Study <BsArrowRight className="text-lg" />
+                </Link>
+
                 <Link
                   href={project.links.github}
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="btn rounded-full border border-white/20 px-4 sm:px-6 py-2 text-sm transition-all duration-300 hover:bg-white/10 flex items-center gap-x-2"
+                  className="btn rounded-full border border-white/20 px-4 sm:px-5 py-2.5 text-sm transition-all duration-300 hover:bg-white/10 hover:text-white text-white/70 flex items-center gap-x-2 ml-auto"
                 >
-                  <RiGithubLine className="text-lg" /> GitHub
+                  <RiGithubLine className="text-lg" /> <span className="hidden sm:inline">GitHub</span>
                 </Link>
 
                 <Link
                   href={project.links.live}
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="btn rounded-full border border-white/20 px-4 sm:px-6 py-2 text-sm transition-all duration-300 hover:bg-accent/20 hover:border-accent flex items-center gap-x-2"
+                  className="btn rounded-full border border-white/20 px-4 sm:px-5 py-2.5 text-sm transition-all duration-300 hover:bg-white/10 hover:text-white text-white/70 flex items-center gap-x-2"
                 >
-                  <RiExternalLinkLine className="text-lg" /> Live Demo
-                </Link>
-
-                <Link
-                  href={project.links.more}
-                  className="btn rounded-full border border-white/20 px-4 sm:px-6 py-2 text-sm transition-all duration-300 hover:bg-amber/20 hover:border-amber text-white/80 flex items-center gap-x-2 ml-auto"
-                >
-                  Learn More <BsArrowRight className="text-lg" />
+                  <RiExternalLinkLine className="text-lg" /> <span className="hidden sm:inline">Demo</span>
                 </Link>
               </div>
 

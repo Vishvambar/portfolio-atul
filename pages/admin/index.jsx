@@ -11,7 +11,7 @@ const Admin = () => {
       .then(res => res.json())
       .then(data => {
         const defaultData = {
-          home: data.home || { title: 'ENGINEERING TOMORROW.', subtitle: 'A passionate Civil Engineering student focused on sustainable infrastructure, structural integrity, and modern construction management.' },
+          home: data.home || { title: 'ENGINEERING TOMORROW.', subtitle: "Building tomorrow's infrastructure through sustainable engineering, structural design, and practical innovation." },
           about: data.about || { data: [] },
           work: data.work || { projects: [] }
         };

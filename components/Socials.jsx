@@ -36,7 +36,7 @@ export const socialData = [
 
 const Socials = () => {
   return (
-    <div className="flex items-center gap-x-6 text-2xl">
+    <div className="flex items-center gap-x-2 sm:gap-x-4 bg-white/5 backdrop-blur-md border border-white/10 px-4 py-2 rounded-full shadow-[0_4px_30px_rgba(0,0,0,0.1)]">
       {socialData.map((social, i) => (
         <Link
           key={i}
@@ -44,9 +44,9 @@ const Socials = () => {
           href={social.link}
           target="_blank"
           rel="noreferrer noopener"
-          className={`${social.color} hover:scale-110 transition-transform duration-300 drop-shadow-md`}
+          className="flex items-center justify-center p-1 sm:p-2 rounded-full hover:bg-white/10 transition-all duration-300 group"
         >
-          <social.Icon aria-hidden />
+          <social.Icon className={`text-2xl sm:text-3xl ${social.color} group-hover:scale-110 transition-transform duration-300 drop-shadow-md`} aria-hidden />
           <span className="sr-only">{social.name}</span>
         </Link>
       ))}

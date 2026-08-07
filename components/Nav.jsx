@@ -28,7 +28,7 @@ const Nav = () => {
 
   return (
     <nav className="flex flex-col items-center xl:justify-center gap-y-4 fixed h-max bottom-0 mt-auto xl:right-[4%] z-50 top-0 w-full xl:w-20 xl:max-w-md xl:h-screen">
-      <div className="flex w-full xl:flex-col items-center justify-between xl:justify-center gap-y-12 px-4 md:px-40 xl:px-0 h-[80px] xl:h-max py-10 bg-white/5 backdrop-blur-md border border-white/10 text-3xl xl:rounded-full">
+      <div className="flex w-full xl:flex-col items-center justify-between xl:justify-center gap-y-6 px-4 md:px-40 xl:px-0 h-[80px] xl:h-max py-6 bg-white/5 backdrop-blur-md border border-white/10 text-3xl xl:rounded-full">
         {navData.map((link, i) => {
           const isActive = link.path === pathname;
           return (

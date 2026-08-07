@@ -28,7 +28,7 @@ export async function getServerSideProps() {
 const Home = ({ content }) => {
   // Use DB data or fallback to defaults
   const title = content?.home?.title || "ENGINEERING TOMORROW.";
-  const subtitle = content?.home?.subtitle || "A passionate Civil Engineering student focused on sustainable infrastructure, structural integrity, and modern construction management.";
+  const subtitle = content?.home?.subtitle || "Building tomorrow's infrastructure through sustainable engineering, structural design, and practical innovation.";
 
   // Auto-format the title so the last word is always red, without needing HTML.
   const words = title.split(' ');
@@ -60,7 +60,7 @@ const Home = ({ content }) => {
             initial="hidden"
             animate="show"
             exit="hidden"
-            className="text-[50px] md:text-[70px] lg:text-[85px] font-extrabold uppercase leading-[1.05] tracking-tight mb-8"
+            className="text-[40px] md:text-[55px] lg:text-[70px] font-extrabold uppercase leading-[1.05] tracking-tight mb-12 mt-4"
           >
             {rest} {rest.length > 0 && <br />}
             <span className="text-accent">{lastWord}</span>
@@ -72,15 +72,18 @@ const Home = ({ content }) => {
             initial="hidden"
             animate="show"
             exit="hidden"
-            className="max-w-sm xl:max-w-[480px] mx-auto xl:mx-0 mb-10 xl:mb-12 text-white/90 text-base md:text-lg font-light leading-relaxed"
+            className="max-w-sm xl:max-w-[600px] mx-auto xl:mx-0 mb-12 xl:mb-16 text-white/90 text-base md:text-lg font-light leading-relaxed"
           >
             {subtitle}
           </motion.p>
 
           {/* btn */}
           <div className="flex justify-center xl:hidden relative z-10 gap-x-4 items-center">
-            <a href="/resume.pdf" download className="btn rounded-full border border-white/20 px-6 transition-all duration-300 flex items-center justify-center overflow-hidden hover:bg-accent hover:border-accent hover:shadow-[0_0_20px_rgba(241,48,36,0.5)] group h-[50px] uppercase text-xs tracking-wide bg-white/5 backdrop-blur-sm font-semibold">
-              Download CV
+            <a href="/work" className="btn rounded-full border border-accent bg-accent/10 px-6 transition-all duration-300 flex items-center justify-center overflow-hidden hover:bg-accent hover:shadow-[0_0_20px_rgba(241,48,36,0.5)] text-white h-[50px] uppercase text-xs tracking-wide font-semibold">
+              See My Work
+            </a>
+            <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="btn rounded-full border border-white/20 px-6 transition-all duration-300 flex items-center justify-center overflow-hidden hover:border-white/50 hover:bg-white/5 group h-[50px] uppercase text-xs tracking-wide bg-white/5 backdrop-blur-sm font-medium text-white/70">
+              View Resume
             </a>
           </div>
           <motion.div
@@ -90,8 +93,11 @@ const Home = ({ content }) => {
             exit="hidden"
             className="hidden xl:flex items-center gap-x-6 z-10"
           >
-            <a href="/resume.pdf" download className="btn rounded-full border border-white/20 px-8 transition-all duration-300 flex items-center justify-center overflow-hidden hover:bg-accent hover:border-accent hover:shadow-[0_0_20px_rgba(241,48,36,0.5)] group h-[54px] uppercase text-sm tracking-wide bg-white/5 backdrop-blur-sm font-semibold">
-              Download CV
+            <a href="/work" className="btn rounded-full border border-accent bg-accent/10 px-8 transition-all duration-300 flex items-center justify-center overflow-hidden hover:bg-accent hover:shadow-[0_0_20px_rgba(241,48,36,0.5)] text-white h-[54px] uppercase text-sm tracking-wide font-semibold">
+              See My Work
+            </a>
+            <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="btn rounded-full border border-white/20 px-8 transition-all duration-300 flex items-center justify-center overflow-hidden hover:border-white/50 hover:bg-white/5 group h-[54px] uppercase text-sm tracking-wide bg-white/5 backdrop-blur-sm font-medium text-white/70">
+              View Resume
             </a>
           </motion.div>
         </div>
@@ -108,7 +114,7 @@ const Home = ({ content }) => {
           animate="show"
           exit="hidden"
           transition={{ duration: 1, ease: "easeInOut" }}
-          className="w-full h-full max-w-[800px] max-h-[780px] absolute -bottom-32 lg:bottom-0 lg:right-[2%]"
+          className="w-full h-full max-w-[680px] max-h-[660px] absolute -bottom-32 lg:bottom-0 lg:-right-[2%]"
         >
           <Avatar />
         </motion.div>
