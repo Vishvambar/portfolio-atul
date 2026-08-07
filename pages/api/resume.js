@@ -1,6 +1,10 @@
 import clientPromise from '../../lib/mongodb';
-import fs from 'fs';
-import path from 'path';
+
+export const config = {
+  api: {
+    responseLimit: '10mb',
+  },
+};
 
 export default async function handler(req, res) {
   try {
@@ -8,29 +12,25 @@ export default async function handler(req, res) {
     const db = client.db('portfolio');
     const data = await db.collection('content').findOne({ _id: 'main' });
 
-    let pdfBuffer;
-
     // Check if a custom PDF is saved in MongoDB as a Base64 Data URI
     if (data?.resume?.data) {
       // Base64 format: "data:application/pdf;base64,JVBERi0xLjQK..."
-      const base64Data = data.resume.data.split(',')[1];
-      pdfBuffer = Buffer.from(base64Data, 'base64');
-    } else {
-      // Fallback to the local public/resume.pdf file
-      const filePath = path.join(process.cwd(), 'public', 'resume.pdf');
-      if (fs.existsSync(filePath)) {
-        pdfBuffer = fs.readFileSync(filePath);
-      } else {
-        return res.status(404).json({ message: 'No resume found.' });
+      const parts = data.resume.data.split(',');
+      if (parts.length === 2) {
+        const base64Data = parts[1];
+        const pdfBuffer = Buffer.from(base64Data, 'base64');
+        
+        res.setHeader('Content-Type', 'application/pdf');
+        res.setHeader('Content-Disposition', 'attachment; filename=Atul_Kshirsagar_Resume.pdf');
+        return res.send(pdfBuffer);
       }
     }
 
-    res.setHeader('Content-Type', 'application/pdf');
-    // Forces the browser to download the file instead of opening it inline (though user can configure their browser otherwise)
-    res.setHeader('Content-Disposition', 'attachment; filename=Atul_Kshirsagar_Resume.pdf');
-    res.send(pdfBuffer);
+    // Fallback: Redirect to the static resume in the public folder.
+    // This safely offloads static file serving to Vercel's CDN, avoiding `fs` module issues in serverless.
+    return res.redirect(302, '/resume.pdf');
   } catch (error) {
     console.error(error);
-    res.status(500).json({ message: 'Internal server error' });
+    res.status(500).json({ message: 'Internal server error', error: error.message });
   }
 }
