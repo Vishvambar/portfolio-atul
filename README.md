@@ -83,6 +83,7 @@ modern-portfolio/
     |-- globals.css
   |- .eslintrc.json
   |- .gitignore
+  |- Atul_Kshirsagar_Resume.pdf
   |- netlify.toml
   |- next.config.js
   |- package-lock.json
