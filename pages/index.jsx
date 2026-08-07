@@ -3,6 +3,7 @@ import clientPromise from "../lib/mongodb";
 
 import ParticlesContainer from "../components/ParticlesContainer";
 import Avatar from "../components/Avatar";
+import MagneticWrapper from "../components/MagneticWrapper";
 
 import { fadeIn } from "../variants";
 
@@ -30,10 +31,19 @@ const Home = ({ content }) => {
   const title = content?.home?.title || "ENGINEERING TOMORROW.";
   const subtitle = content?.home?.subtitle || "Building tomorrow's infrastructure through sustainable engineering, structural design, and practical innovation.";
 
-  // Auto-format the title so the last word is always red, without needing HTML.
-  const words = title.split(' ');
-  const lastWord = words.pop();
-  const rest = words.join(' ');
+  // Animation variants for text reveal
+  const textContainer = {
+    hidden: { opacity: 0 },
+    show: {
+      opacity: 1,
+      transition: { staggerChildren: 0.05, delayChildren: 0.2 }
+    }
+  };
+  
+  const textChar = {
+    hidden: { opacity: 0, y: 30 },
+    show: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 100, damping: 10 } }
+  };
 
   return (
     <div className="bg-primary/60 h-full">
@@ -56,14 +66,20 @@ const Home = ({ content }) => {
 
           {/* title */}
           <motion.h1
-            variants={fadeIn("down", 0.2)}
+            variants={textContainer}
             initial="hidden"
             animate="show"
-            exit="hidden"
-            className="text-[40px] md:text-[55px] lg:text-[70px] font-extrabold uppercase leading-[1.05] tracking-tight mb-12 mt-4"
+            className="text-[35px] md:text-[50px] lg:text-[55px] xl:text-[60px] xl:max-w-[700px] font-extrabold uppercase leading-[1.05] tracking-tight mb-8 mt-4 flex flex-wrap justify-center xl:justify-start"
           >
-            {rest} {rest.length > 0 && <br />}
-            <span className="text-accent">{lastWord}</span>
+            {title.split(" ").map((word, i, arr) => (
+              <div key={i} className={`flex mr-4 ${i === arr.length - 1 ? 'text-accent' : ''}`}>
+                {word.split("").map((char, j) => (
+                  <motion.span key={j} variants={textChar} className="inline-block">
+                    {char}
+                  </motion.span>
+                ))}
+              </div>
+            ))}
           </motion.h1>
 
           {/* subtitle */}
@@ -82,7 +98,7 @@ const Home = ({ content }) => {
             <a href="/work" className="btn rounded-full border border-accent bg-accent/10 px-6 transition-all duration-300 flex items-center justify-center overflow-hidden hover:bg-accent hover:shadow-[0_0_20px_rgba(241,48,36,0.5)] text-white h-[50px] uppercase text-xs tracking-wide font-semibold">
               See My Work
             </a>
-            <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="btn rounded-full border border-white/20 px-6 transition-all duration-300 flex items-center justify-center overflow-hidden hover:border-white/50 hover:bg-white/5 group h-[50px] uppercase text-xs tracking-wide bg-white/5 backdrop-blur-sm font-medium text-white/70">
+            <a href="/api/resume" target="_blank" rel="noopener noreferrer" className="btn rounded-full border border-white/20 px-6 transition-all duration-300 flex items-center justify-center overflow-hidden hover:border-white/50 hover:bg-white/5 group h-[50px] uppercase text-xs tracking-wide bg-white/5 backdrop-blur-sm font-medium text-white/70">
               View Resume
             </a>
           </div>
@@ -93,12 +109,17 @@ const Home = ({ content }) => {
             exit="hidden"
             className="hidden xl:flex items-center gap-x-6 z-10"
           >
-            <a href="/work" className="btn rounded-full border border-accent bg-accent/10 px-8 transition-all duration-300 flex items-center justify-center overflow-hidden hover:bg-accent hover:shadow-[0_0_20px_rgba(241,48,36,0.5)] text-white h-[54px] uppercase text-sm tracking-wide font-semibold">
-              See My Work
-            </a>
-            <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="btn rounded-full border border-white/20 px-8 transition-all duration-300 flex items-center justify-center overflow-hidden hover:border-white/50 hover:bg-white/5 group h-[54px] uppercase text-sm tracking-wide bg-white/5 backdrop-blur-sm font-medium text-white/70">
-              View Resume
-            </a>
+            <MagneticWrapper strength={0.3}>
+              <a href="/work" className="btn rounded-full border border-accent bg-accent/10 px-8 transition-all duration-300 flex items-center justify-center overflow-hidden hover:bg-gradient-to-r hover:from-accent hover:to-accent/70 hover:shadow-[0_0_20px_rgba(241,48,36,0.5)] text-white h-[54px] uppercase text-sm tracking-wide font-semibold">
+                See My Work
+              </a>
+            </MagneticWrapper>
+            
+            <MagneticWrapper strength={0.2}>
+              <a href="/api/resume" target="_blank" rel="noopener noreferrer" className="btn rounded-full border border-white/20 px-8 transition-all duration-300 flex items-center justify-center overflow-hidden hover:border-white/50 hover:bg-white/5 group h-[54px] uppercase text-sm tracking-wide bg-white/5 backdrop-blur-sm font-medium text-white/70">
+                View Resume
+              </a>
+            </MagneticWrapper>
           </motion.div>
         </div>
       </div>

@@ -64,4 +64,24 @@
   .textarea {
     @apply w-full h-[180px] p-6 rounded-2xl resize-none;
   }
+  .hover-underline {
+    position: relative;
+    display: inline-block;
+  }
+  .hover-underline::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    transform: scaleX(0);
+    height: 2px;
+    bottom: -4px;
+    left: 0;
+    background-color: #f13024;
+    transform-origin: bottom right;
+    transition: transform 0.3s ease-out;
+  }
+  .hover-underline:hover::after {
+    transform: scaleX(1);
+    transform-origin: bottom left;
+  }
 }

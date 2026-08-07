@@ -7,11 +7,22 @@ export default async function handler(req, res) {
     const collection = db.collection('content');
 
     const seedData = {
+      identity: {
+        name: "Atul Kshirsagar",
+        role1: "Civil Engineer",
+        role2: "Infrastructure Designer"
+      },
       home: {
         title: "ENGINEERING TOMORROW.",
         subtitle: "Building tomorrow's infrastructure through sustainable engineering, structural design, and practical innovation."
       },
       about: {
+        counters: {
+          projects: 4,
+          research: 3,
+          internships: 2,
+          skills: 6
+        },
         data: [
           {
             title: "skills",
@@ -74,6 +85,28 @@ export default async function handler(req, res) {
             tags: ["Plant Design", "Sustainable Construction"],
             description: "Designed an energy-efficient stone crusher plant with sustainable operational methods.",
             links: { github: "https://github.com", live: "#", more: "#" }
+          }
+        ]
+      },
+      testimonials: {
+        data: [
+          {
+            image: "/t-avt-1.png",
+            name: "Anne Smith",
+            position: "Customer",
+            message: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Cum expedita odit beatae, cupiditate saepe quam officia aut placeat quas neque!"
+          },
+          {
+            image: "/t-avt-2.png",
+            name: "Jane Doe",
+            position: "Customer",
+            message: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Cum expedita odit beatae, cupiditate saepe quam officia aut placeat quas neque!"
+          },
+          {
+            image: "/t-avt-3.png",
+            name: "Jhon Doe",
+            position: "Customer",
+            message: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Cum expedita odit beatae, cupiditate saepe quam officia aut placeat quas neque!"
           }
         ]
       }

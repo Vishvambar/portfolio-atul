@@ -11,9 +11,12 @@ const Admin = () => {
       .then(res => res.json())
       .then(data => {
         const defaultData = {
+          identity: data.identity || { name: 'Atul Kshirsagar', role1: 'Civil Engineer', role2: 'Infrastructure Designer' },
           home: data.home || { title: 'ENGINEERING TOMORROW.', subtitle: "Building tomorrow's infrastructure through sustainable engineering, structural design, and practical innovation." },
-          about: data.about || { data: [] },
-          work: data.work || { projects: [] }
+          about: data.about || { data: [], counters: { projects: 4, research: 3, internships: 2, skills: 6 } },
+          work: data.work || { projects: [] },
+          testimonials: data.testimonials || { data: [] },
+          resume: data.resume || { data: null }
         };
         setFormData(defaultData);
         setIsLoading(false);
@@ -56,6 +59,21 @@ const Admin = () => {
     setFormData({ ...formData, work: { ...formData.work, projects: newProjects } });
   };
 
+  // --- TESTIMONIAL HANDLERS ---
+  const updateTestimonial = (index, field, value) => {
+    const newTestimonials = [...formData.testimonials.data];
+    newTestimonials[index][field] = value;
+    setFormData({ ...formData, testimonials: { ...formData.testimonials, data: newTestimonials } });
+  };
+  const addTestimonial = () => {
+    const newTestimonial = { image: '', name: '', position: '', message: '' };
+    setFormData({ ...formData, testimonials: { ...formData.testimonials, data: [...formData.testimonials.data, newTestimonial] } });
+  };
+  const removeTestimonial = (index) => {
+    const newTestimonials = formData.testimonials.data.filter((_, i) => i !== index);
+    setFormData({ ...formData, testimonials: { ...formData.testimonials, data: newTestimonials } });
+  };
+
   // --- ABOUT PAGE HANDLERS ---
   const updateAboutInfo = (sectionIndex, infoIndex, field, value) => {
     const newAboutData = [...formData.about.data];
@@ -94,6 +112,42 @@ const Admin = () => {
         <h1 className="text-3xl font-bold mb-8 text-white">Portfolio Content Manager</h1>
         
         <form onSubmit={handleSubmit} className="flex flex-col gap-12">
+
+          {/* ----------------- GLOBAL IDENTITY ----------------- */}
+          <section className="p-8 bg-black/20 rounded-2xl border border-white/5">
+            <h2 className="text-2xl font-semibold mb-6 text-purple-400">Global Site Identity (Header)</h2>
+            <div className="flex flex-col gap-6">
+              <div>
+                <label className="block text-sm mb-2 text-white/70">Your Name</label>
+                <input 
+                  type="text" 
+                  className="w-full bg-white/5 border border-white/10 rounded-lg p-4 text-white outline-none focus:border-purple-400"
+                  value={formData.identity.name}
+                  onChange={(e) => setFormData({...formData, identity: {...formData.identity, name: e.target.value}})}
+                />
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-sm mb-2 text-white/70">Sub-Role 1</label>
+                  <input 
+                    type="text" 
+                    className="w-full bg-white/5 border border-white/10 rounded-lg p-4 text-white outline-none focus:border-purple-400"
+                    value={formData.identity.role1}
+                    onChange={(e) => setFormData({...formData, identity: {...formData.identity, role1: e.target.value}})}
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm mb-2 text-white/70">Sub-Role 2</label>
+                  <input 
+                    type="text" 
+                    className="w-full bg-white/5 border border-white/10 rounded-lg p-4 text-white outline-none focus:border-purple-400"
+                    value={formData.identity.role2}
+                    onChange={(e) => setFormData({...formData, identity: {...formData.identity, role2: e.target.value}})}
+                  />
+                </div>
+              </div>
+            </div>
+          </section>
           
           {/* ----------------- HOME SECTION ----------------- */}
           <section className="p-8 bg-black/20 rounded-2xl border border-white/5">
@@ -121,8 +175,32 @@ const Admin = () => {
 
           {/* ----------------- ABOUT SECTION ----------------- */}
           <section className="p-8 bg-black/20 rounded-2xl border border-white/5">
-            <div className="flex justify-between items-center mb-6">
-              <h2 className="text-2xl font-semibold text-blue-400">About Page Data</h2>
+            <h2 className="text-2xl font-semibold mb-6 text-blue-400">About Page Data</h2>
+            
+            <div className="mb-8 p-6 bg-white/5 rounded-xl border border-white/10">
+              <h3 className="text-lg font-semibold mb-4 text-white/90">Stat Counters</h3>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                <div>
+                  <label className="block text-xs mb-1 text-white/50">Major Projects</label>
+                  <input type="number" className="w-full bg-black/30 border border-white/10 rounded-md p-3 text-white outline-none focus:border-blue-400" value={formData.about.counters?.projects || 0} onChange={(e) => setFormData({...formData, about: {...formData.about, counters: {...formData.about.counters, projects: parseInt(e.target.value) || 0}}})} />
+                </div>
+                <div>
+                  <label className="block text-xs mb-1 text-white/50">Research Papers</label>
+                  <input type="number" className="w-full bg-black/30 border border-white/10 rounded-md p-3 text-white outline-none focus:border-blue-400" value={formData.about.counters?.research || 0} onChange={(e) => setFormData({...formData, about: {...formData.about, counters: {...formData.about.counters, research: parseInt(e.target.value) || 0}}})} />
+                </div>
+                <div>
+                  <label className="block text-xs mb-1 text-white/50">Internships</label>
+                  <input type="number" className="w-full bg-black/30 border border-white/10 rounded-md p-3 text-white outline-none focus:border-blue-400" value={formData.about.counters?.internships || 0} onChange={(e) => setFormData({...formData, about: {...formData.about, counters: {...formData.about.counters, internships: parseInt(e.target.value) || 0}}})} />
+                </div>
+                <div>
+                  <label className="block text-xs mb-1 text-white/50">Core Skills</label>
+                  <input type="number" className="w-full bg-black/30 border border-white/10 rounded-md p-3 text-white outline-none focus:border-blue-400" value={formData.about.counters?.skills || 0} onChange={(e) => setFormData({...formData, about: {...formData.about, counters: {...formData.about.counters, skills: parseInt(e.target.value) || 0}}})} />
+                </div>
+              </div>
+            </div>
+
+            <div className="flex justify-between items-center mb-6 mt-10">
+              <h3 className="text-lg font-semibold text-white/90">Info Categories</h3>
               <button type="button" onClick={addAboutCategory} className="text-sm bg-blue-500/20 text-blue-400 px-4 py-2 rounded-lg hover:bg-blue-500/30">
                 + Add Category
               </button>
@@ -241,6 +319,86 @@ const Admin = () => {
                   </div>
                 </div>
               ))}
+            </div>
+          </section>
+
+          {/* ----------------- TESTIMONIALS SECTION ----------------- */}
+          <section className="p-8 bg-black/20 rounded-2xl border border-white/5">
+            <div className="flex justify-between items-center mb-6">
+              <h2 className="text-2xl font-semibold text-pink-400">Testimonials</h2>
+              <button type="button" onClick={addTestimonial} className="text-sm bg-pink-500/20 text-pink-400 px-4 py-2 rounded-lg hover:bg-pink-500/30">
+                + Add Testimonial
+              </button>
+            </div>
+
+            <div className="flex flex-col gap-8">
+              {formData.testimonials.data.map((testimonial, index) => (
+                <div key={index} className="p-6 bg-white/5 rounded-xl border border-white/10 flex flex-col gap-4 relative group">
+                  <button type="button" onClick={() => removeTestimonial(index)} className="absolute top-6 right-6 text-red-400 text-sm hover:text-red-300 opacity-0 group-hover:opacity-100 transition-opacity">
+                    Remove Testimonial
+                  </button>
+                  
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                      <label className="block text-xs mb-1 text-white/50">Client Name</label>
+                      <input 
+                        type="text" className="w-full bg-black/30 border border-white/10 rounded-md p-3 text-white outline-none focus:border-pink-400"
+                        value={testimonial.name} onChange={(e) => updateTestimonial(index, 'name', e.target.value)}
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs mb-1 text-white/50">Position / Company</label>
+                      <input 
+                        type="text" className="w-full bg-black/30 border border-white/10 rounded-md p-3 text-white outline-none focus:border-pink-400"
+                        value={testimonial.position} onChange={(e) => updateTestimonial(index, 'position', e.target.value)}
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs mb-1 text-white/50">Avatar Image Path</label>
+                      <input 
+                        type="text" className="w-full bg-black/30 border border-white/10 rounded-md p-3 text-white outline-none focus:border-pink-400"
+                        value={testimonial.image} onChange={(e) => updateTestimonial(index, 'image', e.target.value)}
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs mb-1 text-white/50">Testimonial Message</label>
+                    <textarea 
+                      className="w-full bg-black/30 border border-white/10 rounded-md p-3 text-white outline-none focus:border-pink-400 h-24 resize-none"
+                      value={testimonial.message} onChange={(e) => updateTestimonial(index, 'message', e.target.value)}
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* ----------------- RESUME SECTION ----------------- */}
+          <section className="p-8 bg-black/20 rounded-2xl border border-white/5">
+            <h2 className="text-2xl font-semibold mb-6 text-green-400">Resume Upload</h2>
+            <div className="flex flex-col gap-6">
+              <div>
+                <label className="block text-sm mb-2 text-white/70">Upload PDF Resume (Overrides default)</label>
+                <input 
+                  type="file" 
+                  accept="application/pdf"
+                  className="w-full bg-white/5 border border-white/10 rounded-lg p-4 text-white outline-none focus:border-green-400 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-green-400/20 file:text-green-400 hover:file:bg-green-400/30"
+                  onChange={(e) => {
+                    const file = e.target.files[0];
+                    if (file) {
+                      const reader = new FileReader();
+                      reader.onloadend = () => {
+                        setFormData({...formData, resume: { ...formData.resume, data: reader.result }});
+                      };
+                      reader.readAsDataURL(file);
+                    }
+                  }}
+                />
+                {formData.resume?.data && (
+                  <p className="mt-3 text-green-400 text-sm font-medium">✓ A custom PDF is currently saved in the database.</p>
+                )}
+              </div>
             </div>
           </section>
 

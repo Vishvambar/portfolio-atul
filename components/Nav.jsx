@@ -55,7 +55,7 @@ const Nav = () => {
               </div>
 
               {/* icon */}
-              <div className={`transition-all duration-300 group-hover:-translate-x-1 group-hover:text-accent group-hover:drop-shadow-[0_0_8px_rgba(241,48,36,0.6)] ${isActive ? 'text-white drop-shadow-[0_0_4px_rgba(255,255,255,0.3)]' : 'text-white/40'}`}>
+              <div className={`transition-all duration-300 group-hover:-translate-x-1 group-hover:text-accent group-hover:drop-shadow-[0_0_4px_rgba(241,48,36,0.25)] ${isActive ? 'text-white drop-shadow-[0_0_4px_rgba(255,255,255,0.3)]' : 'text-white/40'}`}>
                 <link.Icon aria-hidden />
               </div>
             </Link>

@@ -4,6 +4,7 @@ import Head from "next/head";
 import Header from "../components/Header";
 import Nav from "../components/Nav";
 import TopLeftImg from "../components/TopLeftImg";
+import CustomCursor from "../components/CustomCursor";
 
 // setup font
 const sora = Sora({
@@ -32,6 +33,7 @@ const Layout = ({ children }) => {
         <meta name="theme-color" content="#f13024" />
       </Head>
 
+      <CustomCursor />
       <TopLeftImg />
       <Nav />
       <Header />

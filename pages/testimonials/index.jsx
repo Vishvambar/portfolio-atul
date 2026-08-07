@@ -2,8 +2,28 @@ import { motion } from "framer-motion";
 
 import TestimonialSlider from "../../components/TestimonialSlider";
 import { fadeIn } from "../../variants";
+import clientPromise from "../../lib/mongodb";
 
-const Testimonials = () => {
+export async function getServerSideProps() {
+  try {
+    const client = await clientPromise;
+    const db = client.db('portfolio');
+    const data = await db.collection('content').findOne({ _id: 'main' });
+
+    return {
+      props: {
+        testimonials: JSON.parse(JSON.stringify(data?.testimonials?.data || null))
+      }
+    };
+  } catch (e) {
+    console.error(e);
+    return {
+      props: { testimonials: null }
+    };
+  }
+}
+
+const Testimonials = ({ testimonials }) => {
   return (
     <div className="h-full bg-primary/30 py-32 text-center">
       <div className="container mx-auto h-full flex flex-col justify-center">
@@ -24,7 +44,7 @@ const Testimonials = () => {
           animate="show"
           exit="hidden"
         >
-          <TestimonialSlider />
+          <TestimonialSlider testimonials={testimonials} />
         </motion.div>
       </div>
     </div>
