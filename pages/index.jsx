@@ -98,7 +98,7 @@ const Home = ({ content }) => {
             <a href="/work" className="btn rounded-full border border-accent bg-accent/10 px-6 transition-all duration-300 flex items-center justify-center overflow-hidden hover:bg-accent hover:shadow-[0_0_20px_rgba(241,48,36,0.5)] text-white h-[50px] uppercase text-xs tracking-wide font-semibold">
               See My Work
             </a>
-            <a href="/api/resume" target="_blank" rel="noopener noreferrer" className="btn rounded-full border border-white/20 px-6 transition-all duration-300 flex items-center justify-center overflow-hidden hover:border-white/50 hover:bg-white/5 group h-[50px] uppercase text-xs tracking-wide bg-white/5 backdrop-blur-sm font-medium text-white/70">
+            <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="btn rounded-full border border-white/20 px-6 transition-all duration-300 flex items-center justify-center overflow-hidden hover:border-white/50 hover:bg-white/5 group h-[50px] uppercase text-xs tracking-wide bg-white/5 backdrop-blur-sm font-medium text-white/70">
               View Resume
             </a>
           </div>
@@ -116,7 +116,7 @@ const Home = ({ content }) => {
             </MagneticWrapper>
             
             <MagneticWrapper strength={0.2}>
-              <a href="/api/resume" target="_blank" rel="noopener noreferrer" className="btn rounded-full border border-white/20 px-8 transition-all duration-300 flex items-center justify-center overflow-hidden hover:border-white/50 hover:bg-white/5 group h-[54px] uppercase text-sm tracking-wide bg-white/5 backdrop-blur-sm font-medium text-white/70">
+              <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="btn rounded-full border border-white/20 px-8 transition-all duration-300 flex items-center justify-center overflow-hidden hover:border-white/50 hover:bg-white/5 group h-[54px] uppercase text-sm tracking-wide bg-white/5 backdrop-blur-sm font-medium text-white/70">
                 View Resume
               </a>
             </MagneticWrapper>
