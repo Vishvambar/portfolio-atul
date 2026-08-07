@@ -52,8 +52,11 @@ modern-portfolio/
     |-- CardLeft.jsx
     |-- CardRight.jsx
     |-- Circles.jsx
+    |-- CustomCursor.jsx
+    |-- ExperienceSlider.jsx
     |-- Header.jsx
     |-- Layout.jsx
+    |-- MagneticWrapper.jsx
     |-- Nav.jsx
     |-- ParticlesContainer.jsx
     |-- ProjectsBtn.jsx
@@ -141,6 +144,7 @@ Useful resources and dependencies that are used in Modern Portfolio.
 - [react-countup](https://www.npmjs.com/package/react-countup): ^6.4.2
 - [react-dom](https://www.npmjs.com/package/react-dom): 18.2.0
 - [react-icons](https://www.npmjs.com/package/react-icons): ^4.8.0
+- [react-parallax-tilt](https://www.npmjs.com/package/react-parallax-tilt): ^1.7.337
 - [react-tsparticles](https://www.npmjs.com/package/react-tsparticles): ^2.9.3
 - [swiper](https://www.npmjs.com/package/swiper): ^12.1.2
 - [tailwind-scrollbar](https://www.npmjs.com/package/tailwind-scrollbar): ^3.0.4
