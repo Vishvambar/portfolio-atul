@@ -10,12 +10,12 @@ export default async function handler(req, res) {
   try {
     const client = await clientPromise;
     const db = client.db('portfolio');
-    const data = await db.collection('content').findOne({ _id: 'main' });
+    const data = await db.collection('content').findOne({ _id: 'resume' });
 
     // Check if a custom PDF is saved in MongoDB as a Base64 Data URI
-    if (data?.resume?.data) {
+    if (data && data.data) {
       // Base64 format: "data:application/pdf;base64,JVBERi0xLjQK..."
-      const parts = data.resume.data.split(',');
+      const parts = data.data.split(',');
       if (parts.length === 2) {
         const base64Data = parts[1];
         const pdfBuffer = Buffer.from(base64Data, 'base64');

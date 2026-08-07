@@ -15,17 +15,43 @@ export default async function handler(req, res) {
     const collection = db.collection('content');
 
     if (req.method === 'GET') {
-      const data = await collection.findOne({ _id: 'main' });
-      return res.status(200).json(data || {});
+      const data = await collection.findOne({ _id: 'main' }) || {};
+      
+      // Automatically scrub legacy resume data from the main document to fix the TLS crash
+      if (data.resume) {
+        if (data.resume.data) {
+          // migrate it
+          await collection.updateOne({ _id: 'resume' }, { $set: { data: data.resume.data } }, { upsert: true });
+        }
+        await collection.updateOne({ _id: 'main' }, { $unset: { resume: "" } });
+        delete data.resume;
+      }
+
+      const resumeDoc = await collection.findOne({ _id: 'resume' }, { projection: { _id: 1 } });
+      const hasResume = !!resumeDoc;
+      
+      return res.status(200).json({ ...data, resume: { data: hasResume ? 'exists' : null } });
     }
 
     if (req.method === 'POST') {
-      // Upsert the entire main document
+      const { resume, ...mainContent } = req.body;
+
+      // Upsert the main document
       const result = await collection.updateOne(
         { _id: 'main' },
-        { $set: req.body },
+        { $set: mainContent },
         { upsert: true }
       );
+
+      // Only save the resume if the admin uploaded a NEW base64 string
+      if (resume && resume.data && resume.data !== 'exists') {
+        await collection.updateOne(
+          { _id: 'resume' },
+          { $set: { data: resume.data } },
+          { upsert: true }
+        );
+      }
+
       return res.status(200).json({ success: true, result });
     }
 
