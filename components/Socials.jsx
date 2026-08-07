@@ -22,7 +22,7 @@ export const socialData = [
   },
   {
     name: "Mail",
-    link: "mailto:contact@example.com",
+    link: "mailto:kshirsagaratul1604@gmail.com",
     Icon: RiMailFill,
     color: "text-[#EA4335]",
   },

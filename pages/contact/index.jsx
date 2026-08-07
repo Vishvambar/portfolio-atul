@@ -76,7 +76,7 @@ const Contact = () => {
               </ul>
               
               <Link
-                href="mailto:contact@example.com"
+                href="mailto:kshirsagaratul1604@gmail.com"
                 className="h-[56px] w-full sm:w-auto rounded-full border border-accent bg-accent/20 px-10 transition-all duration-300 flex items-center justify-center hover:bg-accent hover:shadow-[0_0_20px_rgba(241,48,36,0.5)] group"
               >
                 <span className="font-semibold tracking-wider text-white transition-colors duration-300 uppercase text-sm">
