@@ -1,6 +1,7 @@
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Pagination, Autoplay } from "swiper/modules";
 import { FaQuoteLeft, FaBriefcase } from "react-icons/fa";
+import Image from "next/image";
 
 import "swiper/css";
 import "swiper/css/navigation";
@@ -23,14 +24,25 @@ const ExperienceSlider = ({ data }) => {
         const role = parts.length > 1 ? parts[0] : 'Civil Engineer';
         const company = parts.length > 1 ? parts[1] : item.title;
         
+        let logoSrc = null;
+        if (company.includes("E Construct")) logoSrc = "/E_construct_design.png";
+        else if (company.includes("Valin Agro")) logoSrc = "/valin_agro.png";
+        else if (item.image) logoSrc = item.image; // Fallback for future DB support
+        
         return (
           <SwiperSlide key={i}>
             <div className="flex flex-col items-center md:flex-row gap-x-8 h-full px-16">
               {/* left side: icon, company, role */}
               <div className="w-full max-w-[300px] flex flex-col xl:justify-center items-center relative mx-auto xl:mx-0">
                 <div className="flex flex-col justify-center text-center">
-                  <div className="mb-6 mx-auto w-[100px] h-[100px] bg-white/5 rounded-full flex items-center justify-center border border-white/10 shadow-[0_0_20px_rgba(255,255,255,0.05)]">
-                    <FaBriefcase className="text-4xl text-accent" />
+                  <div className="mb-6 mx-auto w-[100px] h-[100px] bg-white/5 rounded-full flex items-center justify-center border border-white/10 shadow-[0_0_20px_rgba(255,255,255,0.05)] overflow-hidden">
+                    {logoSrc ? (
+                      <div className="relative w-full h-full bg-white/90 p-2">
+                        <Image src={logoSrc} alt={company} layout="fill" objectFit="contain" className="p-3 drop-shadow-md" />
+                      </div>
+                    ) : (
+                      <FaBriefcase className="text-4xl text-accent" />
+                    )}
                   </div>
                   <div className="text-lg font-bold px-2 leading-tight">{company}</div>
                   <div className="text-[12px] uppercase font-extralight tracking-widest mt-2 text-accent">
