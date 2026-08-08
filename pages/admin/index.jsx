@@ -5,10 +5,14 @@ const Admin = () => {
   const [formData, setFormData] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
+  const [loadError, setLoadError] = useState(null);
 
   useEffect(() => {
     fetch('/api/content')
-      .then(res => res.json())
+      .then(res => {
+        if (!res.ok) throw new Error(`API returned ${res.status}`);
+        return res.json();
+      })
       .then(data => {
         const defaultData = {
           identity: data.identity || { name: 'Atul Kshirsagar', role1: 'Civil Engineer', role2: 'Infrastructure Designer' },
@@ -21,6 +25,11 @@ const Admin = () => {
           resume: data.resume || { data: null }
         };
         setFormData(defaultData);
+        setIsLoading(false);
+      })
+      .catch(err => {
+        console.error('Failed to load CMS data:', err);
+        setLoadError(err.message);
         setIsLoading(false);
       });
   }, []);
@@ -121,6 +130,15 @@ const Admin = () => {
   };
 
   if (isLoading) return <div className="h-full bg-primary/30 py-36 px-10 text-white flex items-center justify-center text-xl font-light">Loading CMS...</div>;
+
+  if (loadError) return (
+    <div className="h-full bg-primary/30 py-36 px-10 text-white flex flex-col items-center justify-center gap-6">
+      <h2 className="text-2xl font-bold text-red-400">Failed to load CMS</h2>
+      <p className="text-white/70 max-w-md text-center">{loadError}</p>
+      <p className="text-white/50 text-sm max-w-md text-center">This usually means the MongoDB connection failed on Vercel. Check that MONGODB_URI is set in your Vercel Environment Variables and that your MongoDB Atlas cluster allows connections from all IPs (0.0.0.0/0).</p>
+      <button onClick={() => window.location.reload()} className="bg-accent text-white px-6 py-3 rounded-full font-semibold hover:bg-accent/80 transition-colors">Retry</button>
+    </div>
+  );
 
   return (
     <div className="h-full bg-primary/30 py-36 px-6 overflow-y-auto scrollbar-none">
