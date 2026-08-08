@@ -17,6 +17,7 @@ const defaultSocials = {
 
 const Socials = () => {
   const [socials, setSocials] = useState(defaultSocials);
+  const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
     fetch('/api/content')
@@ -25,8 +26,9 @@ const Socials = () => {
         if (data.socials) {
           setSocials(data.socials);
         }
+        setIsLoaded(true);
       })
-      .catch(console.error);
+      .catch(() => setIsLoaded(true));
   }, []);
 
   const socialData = [
@@ -57,7 +59,7 @@ const Socials = () => {
   ];
 
   return (
-    <div className="flex items-center gap-x-2 sm:gap-x-4 bg-white/5 backdrop-blur-md border border-white/10 px-4 py-2 rounded-full shadow-[0_4px_30px_rgba(0,0,0,0.1)]">
+    <div className={`flex items-center gap-x-2 sm:gap-x-4 bg-white/5 backdrop-blur-md border border-white/10 px-4 py-2 rounded-full shadow-[0_4px_30px_rgba(0,0,0,0.1)] transition-opacity duration-500 ${isLoaded ? 'opacity-100' : 'opacity-40 animate-pulse'}`}>
       {socialData.map((social, i) => (
         <Link
           key={i}

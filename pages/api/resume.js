@@ -30,7 +30,8 @@ export default async function handler(req, res) {
     // This safely offloads static file serving to Vercel's CDN, avoiding `fs` module issues in serverless.
     return res.redirect(302, '/resume.pdf');
   } catch (error) {
-    console.error(error);
-    res.status(500).json({ message: 'Internal server error', error: error.message });
+    console.error('Database connection failed, falling back to static resume:', error.message);
+    // If the database is completely unreachable, still serve the static file!
+    return res.redirect(302, '/resume.pdf');
   }
 }
