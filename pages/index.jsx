@@ -31,6 +31,8 @@ const Home = ({ content }) => {
   const title = content?.home?.title || "ENGINEERING TOMORROW.";
   const subtitle = content?.home?.subtitle || "Building tomorrow's infrastructure through sustainable engineering, structural design, and practical innovation.";
 
+  const badge = content?.home?.badge || "Hi, I'm Atul Kshirsagar";
+
   // Animation variants for text reveal
   const textContainer = {
     hidden: { opacity: 0 },
@@ -60,7 +62,7 @@ const Home = ({ content }) => {
           >
             <div className="inline-flex items-center border border-accent/40 bg-accent/10 px-5 py-2 rounded-full text-accent font-semibold tracking-[0.2em] text-[11px] uppercase shadow-[0_0_20px_rgba(241,48,36,0.15)]">
               <span className="w-2 h-2 bg-accent rounded-full mr-3 animate-pulse"></span>
-              Hi, I'm Atul Kshirsagar
+              {badge}
             </div>
           </motion.div>
 

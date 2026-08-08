@@ -6,8 +6,38 @@ import Link from "next/link";
 
 import { fadeIn } from "../../variants";
 import Circles from "../../components/Circles";
+import clientPromise from "../../lib/mongodb";
 
-const Contact = () => {
+export async function getServerSideProps() {
+  try {
+    const client = await clientPromise;
+    const db = client.db('portfolio');
+    const data = await db.collection('content').findOne({ _id: 'main' });
+
+    return {
+      props: {
+        contactData: JSON.parse(JSON.stringify(data?.contact || null)),
+        socialsData: JSON.parse(JSON.stringify(data?.socials || null))
+      }
+    };
+  } catch (e) {
+    console.error(e);
+    return {
+      props: { contactData: null, socialsData: null }
+    };
+  }
+}
+
+const Contact = ({ contactData, socialsData }) => {
+  const contact = contactData || {
+    description: "I am currently open to graduate engineering roles and exciting infrastructure projects. Let's discuss how we can build a sustainable future together.",
+    email: "kshirsagaratul1604@gmail.com",
+    location: "Pune, Maharashtra",
+    linkedin: "linkedin.com/in/atulkshirsagar",
+    availableFor: ["Graduate Engineering Roles", "Civil Infrastructure Projects", "Material Research", "Sustainable Consultation"]
+  };
+  const email = socialsData?.email || contact.email || "kshirsagaratul1604@gmail.com";
+
   return (
     <div className="h-full bg-primary/30 py-32 text-center xl:text-left overflow-y-auto scrollbar-none">
       <Circles />
@@ -28,7 +58,7 @@ const Contact = () => {
               Get in <span className="text-accent">touch.</span>
             </h2>
             <p className="max-w-[400px] mx-auto xl:mx-0 mb-10 text-white/80 font-light leading-relaxed">
-              I am currently open to graduate engineering roles and exciting infrastructure projects. Let's discuss how we can build a sustainable future together.
+              {contact.description}
             </p>
             
             <div className="flex flex-col gap-y-6 mx-auto xl:mx-0 items-center xl:items-start">
@@ -36,19 +66,19 @@ const Contact = () => {
                 <div className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center bg-white/5 text-accent text-xl">
                   <HiOutlineEnvelope />
                 </div>
-                <div className="text-white/80 text-lg font-light">contact@example.com</div>
+                <div className="text-white/80 text-lg font-light">{email}</div>
               </div>
               <div className="flex items-center gap-x-6">
                 <div className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center bg-white/5 text-amber text-xl">
                   <HiOutlineMapPin />
                 </div>
-                <div className="text-white/80 text-lg font-light">Pune, Maharashtra</div>
+                <div className="text-white/80 text-lg font-light">{contact.location}</div>
               </div>
               <div className="flex items-center gap-x-6">
                 <div className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center bg-white/5 text-accent text-xl">
                   <RiLinkedinLine />
                 </div>
-                <div className="text-white/80 text-lg font-light">linkedin.com/in/atulkshirsagar</div>
+                <div className="text-white/80 text-lg font-light">{contact.linkedin}</div>
               </div>
             </div>
           </motion.div>
@@ -67,7 +97,7 @@ const Contact = () => {
               <p className="text-white/50 font-light mb-6 text-sm">Actively seeking opportunities in the following areas:</p>
               
               <ul className="flex flex-col gap-y-4 mb-10 w-full">
-                {['Graduate Engineering Roles', 'Civil Infrastructure Projects', 'Material Research', 'Sustainable Consultation'].map((item, i) => (
+                {(contact.availableFor || []).map((item, i) => (
                   <li key={i} className="flex items-center gap-x-4 text-white/80 font-light text-base sm:text-lg bg-white/5 border border-white/10 p-3 px-5 rounded-xl transition-all duration-300 hover:bg-white/10 hover:-translate-y-1">
                     <div className="w-2.5 h-2.5 bg-accent rounded-full shadow-[0_0_10px_rgba(241,48,36,0.8)]"></div>
                     {item}
@@ -76,7 +106,7 @@ const Contact = () => {
               </ul>
               
               <Link
-                href="mailto:kshirsagaratul1604@gmail.com"
+                href={`mailto:${email}`}
                 className="h-[56px] w-full sm:w-auto rounded-full border border-accent bg-accent/20 px-10 transition-all duration-300 flex items-center justify-center hover:bg-accent hover:shadow-[0_0_20px_rgba(241,48,36,0.5)] group"
               >
                 <span className="font-semibold tracking-wider text-white transition-colors duration-300 uppercase text-sm">
@@ -95,3 +125,4 @@ const Contact = () => {
 };
 
 export default Contact;
+

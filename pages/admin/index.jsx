@@ -12,7 +12,9 @@ const Admin = () => {
       .then(data => {
         const defaultData = {
           identity: data.identity || { name: 'Atul Kshirsagar', role1: 'Civil Engineer', role2: 'Infrastructure Designer' },
-          home: data.home || { title: 'ENGINEERING TOMORROW.', subtitle: "Building tomorrow's infrastructure through sustainable engineering, structural design, and practical innovation." },
+          socials: data.socials || { linkedin: 'https://linkedin.com', github: 'https://github.com', email: 'kshirsagaratul1604@gmail.com', whatsapp: '1234567890' },
+          home: data.home || { badge: "Hi, I'm Atul Kshirsagar", title: 'ENGINEERING TOMORROW.', subtitle: "Building tomorrow's infrastructure through sustainable engineering, structural design, and practical innovation." },
+          contact: data.contact || { description: '', email: '', location: '', linkedin: '', availableFor: [] },
           about: data.about || { data: [], counters: { projects: 4, research: 3, internships: 2, skills: 6 } },
           work: data.work || { projects: [] },
           testimonials: data.testimonials || { data: [] },
@@ -72,6 +74,20 @@ const Admin = () => {
   const removeTestimonial = (index) => {
     const newTestimonials = formData.testimonials.data.filter((_, i) => i !== index);
     setFormData({ ...formData, testimonials: { ...formData.testimonials, data: newTestimonials } });
+  };
+
+  // --- CONTACT PAGE HANDLERS ---
+  const addAvailableForItem = () => {
+    setFormData({ ...formData, contact: { ...formData.contact, availableFor: [...(formData.contact.availableFor || []), ''] } });
+  };
+  const updateAvailableForItem = (index, value) => {
+    const newItems = [...formData.contact.availableFor];
+    newItems[index] = value;
+    setFormData({ ...formData, contact: { ...formData.contact, availableFor: newItems } });
+  };
+  const removeAvailableForItem = (index) => {
+    const newItems = formData.contact.availableFor.filter((_, i) => i !== index);
+    setFormData({ ...formData, contact: { ...formData.contact, availableFor: newItems } });
   };
 
   // --- ABOUT PAGE HANDLERS ---
@@ -148,11 +164,43 @@ const Admin = () => {
               </div>
             </div>
           </section>
+
+          {/* ----------------- SOCIAL LINKS ----------------- */}
+          <section className="p-8 bg-black/20 rounded-2xl border border-white/5">
+            <h2 className="text-2xl font-semibold mb-6 text-cyan-400">Social Links</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs mb-1 text-white/50">LinkedIn URL</label>
+                <input type="text" className="w-full bg-white/5 border border-white/10 rounded-lg p-4 text-white outline-none focus:border-cyan-400" value={formData.socials.linkedin} onChange={(e) => setFormData({...formData, socials: {...formData.socials, linkedin: e.target.value}})} />
+              </div>
+              <div>
+                <label className="block text-xs mb-1 text-white/50">GitHub URL</label>
+                <input type="text" className="w-full bg-white/5 border border-white/10 rounded-lg p-4 text-white outline-none focus:border-cyan-400" value={formData.socials.github} onChange={(e) => setFormData({...formData, socials: {...formData.socials, github: e.target.value}})} />
+              </div>
+              <div>
+                <label className="block text-xs mb-1 text-white/50">Email Address</label>
+                <input type="text" className="w-full bg-white/5 border border-white/10 rounded-lg p-4 text-white outline-none focus:border-cyan-400" value={formData.socials.email} onChange={(e) => setFormData({...formData, socials: {...formData.socials, email: e.target.value}})} />
+              </div>
+              <div>
+                <label className="block text-xs mb-1 text-white/50">WhatsApp Number (without +)</label>
+                <input type="text" className="w-full bg-white/5 border border-white/10 rounded-lg p-4 text-white outline-none focus:border-cyan-400" value={formData.socials.whatsapp} onChange={(e) => setFormData({...formData, socials: {...formData.socials, whatsapp: e.target.value}})} />
+              </div>
+            </div>
+          </section>
           
           {/* ----------------- HOME SECTION ----------------- */}
           <section className="p-8 bg-black/20 rounded-2xl border border-white/5">
             <h2 className="text-2xl font-semibold mb-6 text-accent">Home Page</h2>
             <div className="flex flex-col gap-6">
+              <div>
+                <label className="block text-sm mb-2 text-white/70">Badge Text (e.g. "Hi, I'm Atul Kshirsagar")</label>
+                <input 
+                  type="text" 
+                  className="w-full bg-white/5 border border-white/10 rounded-lg p-4 text-white outline-none focus:border-accent"
+                  value={formData.home.badge || ''}
+                  onChange={(e) => setFormData({...formData, home: {...formData.home, badge: e.target.value}})}
+                />
+              </div>
               <div>
                 <label className="block text-sm mb-2 text-white/70">Main Headline</label>
                 <input 
@@ -169,6 +217,45 @@ const Admin = () => {
                   value={formData.home.subtitle}
                   onChange={(e) => setFormData({...formData, home: {...formData.home, subtitle: e.target.value}})}
                 />
+              </div>
+            </div>
+          </section>
+
+          {/* ----------------- CONTACT PAGE ----------------- */}
+          <section className="p-8 bg-black/20 rounded-2xl border border-white/5">
+            <h2 className="text-2xl font-semibold mb-6 text-teal-400">Contact Page</h2>
+            <div className="flex flex-col gap-6">
+              <div>
+                <label className="block text-sm mb-2 text-white/70">Intro Description</label>
+                <textarea className="w-full bg-white/5 border border-white/10 rounded-lg p-4 text-white outline-none focus:border-teal-400 h-24 resize-none" value={formData.contact.description || ''} onChange={(e) => setFormData({...formData, contact: {...formData.contact, description: e.target.value}})} />
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div>
+                  <label className="block text-xs mb-1 text-white/50">Contact Email</label>
+                  <input type="text" className="w-full bg-white/5 border border-white/10 rounded-lg p-4 text-white outline-none focus:border-teal-400" value={formData.contact.email || ''} onChange={(e) => setFormData({...formData, contact: {...formData.contact, email: e.target.value}})} />
+                </div>
+                <div>
+                  <label className="block text-xs mb-1 text-white/50">Location</label>
+                  <input type="text" className="w-full bg-white/5 border border-white/10 rounded-lg p-4 text-white outline-none focus:border-teal-400" value={formData.contact.location || ''} onChange={(e) => setFormData({...formData, contact: {...formData.contact, location: e.target.value}})} />
+                </div>
+                <div>
+                  <label className="block text-xs mb-1 text-white/50">LinkedIn Display Text</label>
+                  <input type="text" className="w-full bg-white/5 border border-white/10 rounded-lg p-4 text-white outline-none focus:border-teal-400" value={formData.contact.linkedin || ''} onChange={(e) => setFormData({...formData, contact: {...formData.contact, linkedin: e.target.value}})} />
+                </div>
+              </div>
+              <div>
+                <div className="flex justify-between items-center mb-3">
+                  <label className="text-sm text-white/70">"Available For" List Items</label>
+                  <button type="button" onClick={addAvailableForItem} className="text-sm bg-teal-500/20 text-teal-400 px-4 py-2 rounded-lg hover:bg-teal-500/30">+ Add Item</button>
+                </div>
+                <div className="flex flex-col gap-3">
+                  {(formData.contact.availableFor || []).map((item, i) => (
+                    <div key={i} className="flex gap-3 items-center">
+                      <input type="text" className="flex-1 bg-black/30 border border-white/10 rounded-md p-3 text-white outline-none focus:border-teal-400" value={item} onChange={(e) => updateAvailableForItem(i, e.target.value)} />
+                      <button type="button" onClick={() => removeAvailableForItem(i)} className="text-white/50 hover:text-red-400">✕</button>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           </section>

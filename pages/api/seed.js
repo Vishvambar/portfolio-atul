@@ -12,9 +12,23 @@ export default async function handler(req, res) {
         role1: "Civil Engineer",
         role2: "Infrastructure Designer"
       },
+      socials: {
+        linkedin: "https://linkedin.com",
+        github: "https://github.com",
+        email: "kshirsagaratul1604@gmail.com",
+        whatsapp: "1234567890"
+      },
       home: {
+        badge: "Hi, I'm Atul Kshirsagar",
         title: "ENGINEERING TOMORROW.",
         subtitle: "Building tomorrow's infrastructure through sustainable engineering, structural design, and practical innovation."
+      },
+      contact: {
+        description: "I am currently open to graduate engineering roles and exciting infrastructure projects. Let's discuss how we can build a sustainable future together.",
+        email: "kshirsagaratul1604@gmail.com",
+        location: "Pune, Maharashtra",
+        linkedin: "linkedin.com/in/atulkshirsagar",
+        availableFor: ["Graduate Engineering Roles", "Civil Infrastructure Projects", "Material Research", "Sustainable Consultation"]
       },
       about: {
         counters: {
