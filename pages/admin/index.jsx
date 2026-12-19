@@ -6,6 +6,7 @@ const Admin = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
   const [loadError, setLoadError] = useState(null);
+  const [adminSecret, setAdminSecret] = useState('');
 
   useEffect(() => {
     fetch('/api/content')
@@ -38,12 +39,20 @@ const Admin = () => {
     e.preventDefault();
     setIsSaving(true);
     try {
-      await fetch('/api/content', {
+      const res = await fetch('/api/content', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          'x-admin-secret': adminSecret,
+        },
         body: JSON.stringify(formData)
       });
-      alert('Content saved successfully to MongoDB!');
+      const result = await res.json();
+      if (!res.ok) {
+        alert(`Error: ${result.message || res.statusText}`);
+      } else {
+        alert('Content saved successfully to MongoDB!');
+      }
     } catch (err) {
       alert('Error saving content.');
     }
@@ -147,6 +156,21 @@ const Admin = () => {
         
         <form onSubmit={handleSubmit} className="flex flex-col gap-12">
 
+          {/* ----------------- ADMIN AUTH ----------------- */}
+          <section className="p-6 bg-slate-900/70 rounded-2xl border border-accent/30">
+            <label htmlFor="admin-secret" className="block text-sm font-semibold mb-2 text-accent">
+              Admin Secret (required to save changes)
+            </label>
+            <input
+              id="admin-secret"
+              type="password"
+              placeholder="Enter ADMIN_SECRET environment value"
+              className="w-full bg-white/5 border border-white/10 rounded-lg p-3.5 text-white outline-none focus:border-accent"
+              value={adminSecret}
+              onChange={(e) => setAdminSecret(e.target.value)}
+            />
+          </section>
+
           {/* ----------------- GLOBAL IDENTITY ----------------- */}
           <section className="p-8 bg-black/20 rounded-2xl border border-white/5">
             <h2 className="text-2xl font-semibold mb-6 text-purple-400">Global Site Identity (Header)</h2>
@@ -211,7 +235,7 @@ const Admin = () => {
             <h2 className="text-2xl font-semibold mb-6 text-accent">Home Page</h2>
             <div className="flex flex-col gap-6">
               <div>
-                <label className="block text-sm mb-2 text-white/70">Badge Text (e.g. "Hi, I'm Atul Kshirsagar")</label>
+                <label className="block text-sm mb-2 text-white/70">Badge Text (e.g. &ldquo;Hi, I&apos;m Atul Kshirsagar&rdquo;)</label>
                 <input 
                   type="text" 
                   className="w-full bg-white/5 border border-white/10 rounded-lg p-4 text-white outline-none focus:border-accent"
@@ -263,7 +287,7 @@ const Admin = () => {
               </div>
               <div>
                 <div className="flex justify-between items-center mb-3">
-                  <label className="text-sm text-white/70">"Available For" List Items</label>
+                  <label className="text-sm text-white/70">&ldquo;Available For&rdquo; List Items</label>
                   <button type="button" onClick={addAvailableForItem} className="text-sm bg-teal-500/20 text-teal-400 px-4 py-2 rounded-lg hover:bg-teal-500/30">+ Add Item</button>
                 </div>
                 <div className="flex flex-col gap-3">

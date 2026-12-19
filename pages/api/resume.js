@@ -1,37 +1,51 @@
-import clientPromise from '../../lib/mongodb';
+const DB_TIMEOUT_MS = 500;
+
+function withTimeout(promise, ms) {
+  return Promise.race([
+    promise,
+    new Promise((_, reject) =>
+      setTimeout(() => reject(new Error(`MongoDB timeout after ${ms}ms`)), ms)
+    ),
+  ]);
+}
 
 export const config = {
   api: {
-    responseLimit: '10mb',
+    responseLimit: "10mb",
   },
 };
 
 export default async function handler(req, res) {
-  try {
-    const client = await clientPromise;
-    const db = client.db('portfolio');
-    const data = await db.collection('content').findOne({ _id: 'resume' });
+  // Fast path: redirect straight to static CDN PDF when no DB is configured
+  if (!process.env.MONGODB_URI) {
+    return res.redirect(302, "/resume.pdf");
+  }
 
-    // Check if a custom PDF is saved in MongoDB as a Base64 Data URI
+  try {
+    const { default: clientPromise } = await import("../../lib/mongodb");
+    const client = await withTimeout(clientPromise, DB_TIMEOUT_MS);
+    const db = client.db("portfolio");
+    const data = await withTimeout(
+      db.collection("content").findOne({ _id: "resume" }),
+      DB_TIMEOUT_MS
+    );
+
     if (data && data.data) {
-      // Base64 format: "data:application/pdf;base64,JVBERi0xLjQK..."
-      const parts = data.data.split(',');
+      const parts = data.data.split(",");
       if (parts.length === 2) {
-        const base64Data = parts[1];
-        const pdfBuffer = Buffer.from(base64Data, 'base64');
-        
-        res.setHeader('Content-Type', 'application/pdf');
-        res.setHeader('Content-Disposition', 'attachment; filename=Atul_Kshirsagar_Resume.pdf');
+        const pdfBuffer = Buffer.from(parts[1], "base64");
+        res.setHeader("Content-Type", "application/pdf");
+        res.setHeader(
+          "Content-Disposition",
+          'inline; filename="Atul_Kshirsagar_Resume.pdf"'
+        );
+        res.setHeader("Cache-Control", "public, max-age=300");
         return res.send(pdfBuffer);
       }
     }
 
-    // Fallback: Redirect to the static resume in the public folder.
-    // This safely offloads static file serving to Vercel's CDN, avoiding `fs` module issues in serverless.
-    return res.redirect(302, '/resume.pdf');
-  } catch (error) {
-    console.error('Database connection failed, falling back to static resume:', error.message);
-    // If the database is completely unreachable, still serve the static file!
-    return res.redirect(302, '/resume.pdf');
+    return res.redirect(302, "/resume.pdf");
+  } catch {
+    return res.redirect(302, "/resume.pdf");
   }
 }
